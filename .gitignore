@@ -4,6 +4,8 @@
 /.react-router/
 /build/
 .env
+.env.partner-hub
+.env.*.local
 
 # Playwright
 node_modules/
