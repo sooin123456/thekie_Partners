@@ -1,0 +1,105 @@
+<h2>THEKIE Portal 플로우 재설계: 토스식 단순 흐름</h2>
+<p class="subtitle">한 화면에서 모든 일을 처리하지 않습니다. 각 화면은 하나의 판단과 하나의 다음 행동만 갖습니다.</p>
+
+<div class="mockup">
+  <div class="mockup-header">전체 흐름: 영업건 상세에서 분기</div>
+  <div class="mockup-body">
+    <div style="display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:10px;align-items:center;">
+      <div class="placeholder">
+        <div class="label">1. 영업건 상세</div>
+        <strong>현재 상태 확인</strong><br>
+        기관, 담당자, 일정, 금액, 상태, 최근 메모
+      </div>
+      <div style="text-align:center;font-size:28px;">→</div>
+      <div class="placeholder">
+        <div class="label">2. 필요한 행동 선택</div>
+        <strong>무엇을 할까요?</strong><br>
+        메모 남기기 / THEKIE에 묻기 / 진행 결과 입력
+      </div>
+      <div style="text-align:center;font-size:28px;">→</div>
+      <div class="placeholder">
+        <div class="label">3. 전용 입력 화면</div>
+        <strong>하나만 완료</strong><br>
+        선택한 행동에 맞는 입력란만 보여줌
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">영업건 상세: 보는 화면</div>
+    <div class="mockup-body">
+      <div class="placeholder" style="height:68px;">성남시 공공건물 에너지 개선<br>예비인증 · 입찰 전 · 조달청 · D-14</div>
+      <div class="placeholder" style="height:54px;">담당: 시설과 김OO / 부여 파트너: 그린컨설팅</div>
+      <div class="placeholder" style="height:54px;">예산범위 3~5억 / 예상금액 4.2억 / 수주확률 60%</div>
+      <div class="placeholder" style="height:54px;">최근 메모: 고객이 원격검침 포함 가능 여부 문의</div>
+      <button class="mock-button">메모 남기기</button>
+      <button class="mock-button">THEKIE에 지원 요청</button>
+      <button class="mock-button">진행 결과 입력</button>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">액션 선택 후: 전용 화면</div>
+    <div class="mockup-body">
+      <div class="placeholder" style="height:54px;">선택: THEKIE에 지원 요청</div>
+      <input class="mock-input" placeholder="무엇을 도와드릴까요?">
+      <textarea class="mock-input" style="height:86px;resize:none;" placeholder="고객이 물어본 내용이나 필요한 지원을 적어주세요"></textarea>
+      <div class="section">
+        <div class="label">지원 유형</div>
+        <button class="mock-button">자료 요청</button>
+        <button class="mock-button">기술 검토</button>
+        <button class="mock-button">견적 방향</button>
+        <button class="mock-button">동행 미팅</button>
+      </div>
+      <input class="mock-input" placeholder="희망 답변일">
+      <button class="mock-button">지원 요청 보내기</button>
+    </div>
+  </div>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">세 가지 액션은 같은 줄이 아니라 서로 다른 목적지</div>
+  <div class="mockup-body">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <div class="placeholder">
+        <div class="label">메모 남기기</div>
+        <strong>기록</strong><br>
+        미팅 내용, 고객 반응, 확인된 정보, ZEB/EMS 체크칩
+      </div>
+      <div class="placeholder">
+        <div class="label">THEKIE에 지원 요청</div>
+        <strong>질문</strong><br>
+        지원 가능 여부, 자료 요청, 기술/견적 검토, 답변 필요
+      </div>
+      <div class="placeholder">
+        <div class="label">진행 결과 입력</div>
+        <strong>상태 업데이트</strong><br>
+        상담중, 견적제출, 수주, 실패, 금액, 종료일, 다음 액션
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>바꾼 원칙</h3>
+  <p>영업건 상세는 “보는 화면”입니다. 여기서 바로 복잡한 입력을 받지 않습니다. 사용자가 행동을 고르면 그 행동만 처리하는 전용 화면으로 이동합니다. 직접 입력란은 각 전용 화면 안에 있고, 버튼은 보조 선택칩으로만 씁니다.</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="toss-flow-approved" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>이 플로우로 확정</h3>
+      <p>상세 페이지를 “보기 → 행동 선택 → 전용 입력” 구조로 설계합니다.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="more-stepwise" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>더 단계형으로 쪼개기</h3>
+      <p>지원 요청과 진행 결과 입력을 각각 2~3단계 질문형 화면으로 만듭니다.</p>
+    </div>
+  </div>
+</div>
