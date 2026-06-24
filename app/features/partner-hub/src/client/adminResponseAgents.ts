@@ -1,4 +1,4 @@
-import type { AdminBoardInboxItem, BoardItemRecord, BoardItemVisibility, OpportunityRecord, SupportRequestStatus } from '../server/productionWorkflow'
+import type { AdminBoardInboxItem, BoardItemRecord, BoardItemVisibility, OpportunityRecord, SupportRequestStatus } from '../types/productionContracts'
 
 type ResponseAgentParent = Pick<BoardItemRecord, 'requestType' | 'title' | 'requestedDueDate'>
 type SupportRequestStatusParent = Pick<BoardItemRecord, 'requestType' | 'title' | 'requestedDueDate' | 'supportStatus'>

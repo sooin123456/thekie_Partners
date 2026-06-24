@@ -1,4 +1,4 @@
-import type { OpportunityRecord, ProgressResultStatus, SupportRequestType } from '../server/productionWorkflow'
+import type { OpportunityRecord, ProgressResultStatus, SupportRequestType } from '../types/productionContracts'
 
 export type SupportRequestAgentGuide = {
   agentName: string
@@ -64,6 +64,21 @@ export type ProgressResultAgentCheck = {
   tone: 'danger' | 'warning' | 'info'
   summary: string
   bodyPatch: string
+}
+
+export type ProgressResultOpportunitySnapshot = Pick<OpportunityRecord, 'dealAmountKrw' | 'expectedCloseDate' | 'winProbability'>
+
+export type PartnerProgressResultComposer = {
+  agentName: string
+  primaryActionLabel: string
+  shareReadiness: '제출 가능' | '보완 필요'
+  suggestedAmountKrw?: number
+  suggestedExpectedCloseDate?: string
+  suggestedWinProbability?: number
+  missingFields: string[]
+  quickQuestions: string[]
+  suggestedBody: string
+  tone: 'danger' | 'warning' | 'info'
 }
 
 export type SalesMemoAgentCheck = {
@@ -333,6 +348,26 @@ export function buildProgressResultAgentCheck(input: ProgressResultAgentCheckInp
   }
 }
 
+export function buildPartnerProgressResultComposer(
+  input: ProgressResultAgentCheckInput,
+  opportunity: ProgressResultOpportunitySnapshot,
+): PartnerProgressResultComposer {
+  const check = buildProgressResultAgentCheck(input)
+  const shareReadiness = check.missingFields.length ? '보완 필요' : '제출 가능'
+  return {
+    agentName: check.agentName,
+    primaryActionLabel: shareReadiness === '제출 가능' ? '이대로 실적 공유' : '실적 정보 보완',
+    shareReadiness,
+    suggestedAmountKrw: input.amountKrw ?? opportunity.dealAmountKrw,
+    suggestedExpectedCloseDate: input.expectedCloseDate || opportunity.expectedCloseDate,
+    suggestedWinProbability: input.winProbability ?? suggestedProgressProbability(input.resultStatus, opportunity.winProbability),
+    missingFields: check.missingFields,
+    quickQuestions: progressQuickQuestions(check.missingFields),
+    suggestedBody: buildProgressSuggestedBody(input.body, check.missingFields),
+    tone: shareReadiness === '제출 가능' ? 'info' : check.tone,
+  }
+}
+
 const supportRequestTypeSignals: { requestType: SupportRequestType; keywords: string[] }[] = [
   { requestType: '기술 검토', keywords: ['현장', '계량기', '분전반', '도면', '설비', '설치', '가능'] },
   { requestType: '견적 방향', keywords: ['견적', '예산', '금액', '비용', '범위', '조달'] },
@@ -432,6 +467,39 @@ const progressFieldKeywords: Record<string, string[]> = {
 function buildProgressMissingFieldPatch(missingFields: string[]) {
   if (!missingFields.length) return ''
   return missingFields.map((field) => `[${field}]\n`).join('\n')
+}
+
+function buildProgressSuggestedBody(body: string, missingFields: string[]) {
+  const trimmedBody = body.trim()
+  const patch = buildProgressMissingFieldPatch(missingFields)
+  if (!patch) return trimmedBody
+  return trimmedBody ? `${trimmedBody}\n\n${patch}` : patch
+}
+
+function suggestedProgressProbability(status: ProgressResultStatus, currentProbability: number) {
+  if (status === '수주') return Math.max(currentProbability, 90)
+  if (status === '견적제출') return Math.max(currentProbability, 60)
+  if (status === '실패') return 0
+  if (status === '보류') return Math.min(currentProbability, 30)
+  return currentProbability
+}
+
+function progressQuickQuestions(missingFields: string[]) {
+  const questions: Record<string, string> = {
+    금액: '최종 금액은 얼마인가요?',
+    '종료/착수 일정': '계약 또는 착수 일정은 언제인가요?',
+    '제출/마감 일정': '견적 제출일 또는 마감일은 언제인가요?',
+    '수주 확률': '현재 수주 확률은 몇 %인가요?',
+    '계약/착수 근거': '계약/착수 근거가 무엇인가요?',
+    '고객 반응': '고객 반응은 긍정/보류/부정 중 무엇인가요?',
+    '다음 액션': '다음 액션은 무엇인가요?',
+    '실패 사유': '실패 사유는 무엇인가요?',
+    '다음 보완점': '다음에 보완할 점은 무엇인가요?',
+    '보류 사유': '보류 사유는 무엇인가요?',
+    '재접촉 시점': '재접촉 시점은 언제인가요?',
+    '예상 마감': '예상 마감일은 언제인가요?',
+  }
+  return missingFields.map((field) => questions[field]).filter((question): question is string => Boolean(question))
 }
 
 function normalizeText(value: string) {

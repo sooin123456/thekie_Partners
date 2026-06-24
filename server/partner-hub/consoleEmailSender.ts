@@ -1,4 +1,5 @@
-import type { EmailOutboxItem, EmailSender } from '../../app/features/partner-hub/src/server/productionWorkflow'
+import type { EmailSender } from '../../app/features/partner-hub/src/server/productionEmailWorkflow'
+import type { EmailOutboxItem } from '../../app/features/partner-hub/src/server/productionTypes'
 
 export class ConsoleEmailSender implements EmailSender {
   async send(item: EmailOutboxItem): Promise<{ ok: true; providerMessageId: string }> {

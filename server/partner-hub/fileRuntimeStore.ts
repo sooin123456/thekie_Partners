@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import type { ProductionRuntime } from '../../app/features/partner-hub/src/server/productionWorkflow'
+import type { ProductionRuntime } from '../../app/features/partner-hub/src/server/productionTypes'
 import { cloneProductionRuntime } from '../../app/features/partner-hub/src/server/seedRuntime'
 import type { RuntimeStore } from '../../app/features/partner-hub/src/server/persistentApi'
 

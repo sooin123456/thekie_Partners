@@ -1,4 +1,4 @@
-import type { BoardItemRecord } from '../server/productionWorkflow'
+import type { BoardItemRecord } from '../types/productionContracts'
 
 export function findUnacknowledgedAdminResponses(boardItems: BoardItemRecord[]) {
   const acknowledgedResponseIds = new Set(boardItems

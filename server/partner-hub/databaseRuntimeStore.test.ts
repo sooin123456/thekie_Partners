@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createProductionRuntime, type ProductionRuntime } from '../../app/features/partner-hub/src/server/productionWorkflow'
+import { createProductionRuntime } from '../../app/features/partner-hub/src/server/productionWorkflow'
+import type { ProductionRuntime } from '../../app/features/partner-hub/src/server/productionTypes'
 import { DatabaseRuntimeStore, type DatabaseClient } from './databaseRuntimeStore'
 
 class FakeDatabaseClient implements DatabaseClient {

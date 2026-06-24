@@ -1,4 +1,4 @@
-import type { BoardItemRecord } from '../server/productionWorkflow'
+import type { BoardItemRecord } from '../types/productionContracts'
 
 export const partnerBoardFilters = ['전체', '답변 확인', '지원 요청', '진행 결과', '메모'] as const
 export type PartnerBoardFilter = (typeof partnerBoardFilters)[number]

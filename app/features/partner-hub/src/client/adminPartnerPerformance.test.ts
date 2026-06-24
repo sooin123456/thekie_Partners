@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AdminPartnerAccount, BoardItemRecord, OpportunityRecord } from '../server/productionWorkflow'
+import type { AdminPartnerAccount, BoardItemRecord, OpportunityRecord } from '../types/productionContracts'
 import { buildAdminPartnerPerformanceReports } from './adminPartnerPerformance'
 
 describe('admin partner performance agent', () => {

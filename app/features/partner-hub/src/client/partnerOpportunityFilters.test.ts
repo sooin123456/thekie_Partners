@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { OpportunityRecord, PartnerOpportunityBoardSummary } from '../server/productionWorkflow'
+import type { OpportunityRecord, PartnerOpportunityBoardSummary } from '../types/productionContracts'
 import { filterPartnerOpportunities } from './partnerOpportunityFilters'
 
 describe('partner opportunity filters', () => {

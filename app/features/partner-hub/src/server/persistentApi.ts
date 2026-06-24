@@ -1,5 +1,6 @@
 import { handleApiRequest } from './httpApi'
-import type { EmailSender, ProductionRuntime } from './productionWorkflow'
+import type { EmailSender } from './productionEmailWorkflow'
+import type { ProductionRuntime } from './productionTypes'
 import type { FileBucket } from './fileBucket'
 import type { RuntimeDoctorReport } from '../types/runtimeDoctor'
 

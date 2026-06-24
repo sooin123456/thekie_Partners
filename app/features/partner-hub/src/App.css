@@ -1220,6 +1220,7 @@ button {
   font-weight: 900;
 }
 
+.progress-composer-agent,
 .progress-agent-check {
   display: grid;
   gap: 8px;
@@ -1229,16 +1230,24 @@ button {
   padding: 11px;
 }
 
+.progress-composer-agent.tone-danger,
 .progress-agent-check.tone-danger {
   border-color: #f1c8b9;
   background: #fff7f3;
 }
 
+.progress-composer-agent.tone-warning,
 .progress-agent-check.tone-warning {
   border-color: #ecd996;
   background: #fffbed;
 }
 
+.progress-composer-agent.tone-info {
+  border-color: #cbe6dc;
+  background: #f3fbf7;
+}
+
+.progress-composer-agent > div:first-child,
 .progress-agent-check > div:first-child {
   display: flex;
   flex-wrap: wrap;
@@ -1246,12 +1255,14 @@ button {
   align-items: center;
 }
 
+.progress-composer-agent strong,
 .progress-agent-check strong {
   color: #101816;
   font-size: 12px;
   font-weight: 900;
 }
 
+.progress-composer-agent > div:first-child span,
 .progress-agent-check > div:first-child span {
   border-radius: 999px;
   background: #101816;
@@ -1261,18 +1272,22 @@ button {
   font-weight: 900;
 }
 
+.progress-composer-agent small,
 .progress-agent-check small {
   color: #59655f;
   font-size: 11px;
   font-weight: 850;
 }
 
+.progress-composer-agent > div:nth-child(2),
+.progress-composer-agent > div:last-child,
 .progress-agent-check > div:nth-child(2) {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
+.progress-composer-agent > div:nth-child(2) span,
 .progress-agent-check > div:nth-child(2) span {
   border-radius: 999px;
   background: #f1f5f3;
@@ -1282,8 +1297,8 @@ button {
   font-weight: 900;
 }
 
+.progress-composer-agent button,
 .progress-agent-check > button {
-  justify-self: start;
   min-height: 32px;
   border: 1px solid #dce5e0;
   border-radius: 8px;
@@ -1292,6 +1307,16 @@ button {
   padding: 0 10px;
   font-size: 11px;
   font-weight: 900;
+}
+
+.progress-agent-check > button {
+  justify-self: start;
+}
+
+.progress-composer-agent button:first-child {
+  border-color: #006a4e;
+  background: #006a4e;
+  color: #ffffff;
 }
 
 .sales-memo-composer-agent,
@@ -5562,6 +5587,13 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .admin-sidebar,
+  .admin-main {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
   .admin-sidebar {
     position: static;
     height: auto;
@@ -5589,6 +5621,14 @@ button {
   .admin-table-row {
     grid-template-columns: 1fr;
   }
+
+  .partner-admin-list article {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-admin-actions {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 720px) {
@@ -5604,6 +5644,28 @@ button {
 
   .admin-support-status span {
     min-width: 100%;
+  }
+
+  .partner-admin-list article,
+  .partner-performance-agent,
+  .partner-admin-actions {
+    min-width: 0;
+  }
+
+  .partner-admin-list strong,
+  .partner-admin-list small,
+  .partner-performance-agent small {
+    overflow-wrap: anywhere;
+  }
+
+  .partner-admin-actions button {
+    flex: 1 1 calc(33.333% - 7px);
+    min-width: 0;
+  }
+
+  .partner-admin-actions button.reset-password {
+    flex-basis: 100%;
+    justify-content: center;
   }
 }
 

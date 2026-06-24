@@ -225,11 +225,11 @@ describe('partner action templates', () => {
       suggestedAmountKrw: 420_000_000,
       suggestedExpectedCloseDate: '2026-07-05',
       suggestedWinProbability: 90,
-      tone: 'warning',
+      tone: 'danger',
     })
     expect(composer.suggestedBody).toContain('[금액]')
     expect(composer.suggestedBody).toContain('구두로 진행 의사 확인')
-    expect(composer.quickQuestions).toEqual(expect.arrayContaining(['계약/착수 근거가 무엇인가요?', '최종 금액은 얼마인가요?']))
+    expect(composer.quickQuestions).toEqual(expect.arrayContaining(['최종 금액은 얼마인가요?', '현재 수주 확률은 몇 %인가요?']))
   })
 
   it('marks complete progress result sharing ready for direct submission', () => {

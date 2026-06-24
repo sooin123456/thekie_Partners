@@ -1,4 +1,4 @@
-import type { OpportunityRecord, PartnerOpportunityBoardSummary } from '../server/productionWorkflow'
+import type { OpportunityRecord, PartnerOpportunityBoardSummary } from '../types/productionContracts'
 
 export const partnerOpportunityFilters = ['전체', '답변 확인', '마감 임박', '높은 우선순위', '입찰 후', '결과 공유'] as const
 export type PartnerOpportunityFilter = (typeof partnerOpportunityFilters)[number]

@@ -1,4 +1,4 @@
-import type { BoardItemRecord, OpportunityRecord, SupportRequestType } from '../server/productionWorkflow'
+import type { BoardItemRecord, OpportunityRecord, SupportRequestType } from '../types/productionContracts'
 import { buildAdminResponseQualityPatch, buildAdminSupportRequestStatusPlan, recommendAdminResponseAgent } from './adminResponseAgents'
 
 type AdminResponseDraftParent = Pick<BoardItemRecord, 'requestType' | 'title' | 'requestedDueDate' | 'supportStatus'>

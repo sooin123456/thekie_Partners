@@ -1,4 +1,5 @@
-import type { EmailOutboxItem, EmailSender } from '../../app/features/partner-hub/src/server/productionWorkflow'
+import type { EmailSender } from '../../app/features/partner-hub/src/server/productionEmailWorkflow'
+import type { EmailOutboxItem } from '../../app/features/partner-hub/src/server/productionTypes'
 
 export type EmailProviderPreflightReport = {
   ok: true

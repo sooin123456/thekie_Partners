@@ -1,4 +1,4 @@
-import type { AdminBoardInboxItem, AdminBoardInboxStatus } from '../server/productionWorkflow'
+import type { AdminBoardInboxItem, AdminBoardInboxStatus } from '../types/productionContracts'
 
 export type AdminBoardInboxStatusFilter = '전체' | AdminBoardInboxStatus
 export type AdminBoardInboxDueFilter = '전체' | '회신지연' | '오늘회신' | '회신미정'

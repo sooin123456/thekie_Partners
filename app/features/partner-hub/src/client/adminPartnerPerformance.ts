@@ -1,5 +1,5 @@
 import type { PartnerType } from '../types/domain'
-import type { AdminPartnerAccount, BoardItemRecord, OpportunityRecord } from '../server/productionWorkflow'
+import type { AdminPartnerAccount, BoardItemRecord, OpportunityRecord } from '../types/productionContracts'
 
 export type AdminPartnerPerformanceReport = {
   partnerId: number

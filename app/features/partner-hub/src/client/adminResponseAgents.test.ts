@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { BoardItemRecord } from '../server/productionWorkflow'
+import type { BoardItemRecord } from '../types/productionContracts'
 import { adminAgentProfiles, buildAdminAgentActionLog, buildAdminAgentEscalationBadge, buildAdminAgentEscalationBriefing, buildAdminAgentEscalations, buildAdminAgentHandoffNote, buildAdminBoardInboxTriagePlan, buildAdminBoardResponseCommand, buildAdminResponseQualityCheck, buildAdminResponseQualityPatch, buildAdminSupportRequestStatusPlan, filterAdminBoardInboxItemsByAgent, recommendAdminResponseAgent, summarizeAdminAgentOperations, summarizeAdminResponseAgentWorkloads } from './adminResponseAgents'
 
 describe('admin response agents', () => {

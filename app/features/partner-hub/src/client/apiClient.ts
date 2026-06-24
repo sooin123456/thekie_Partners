@@ -1,5 +1,5 @@
 import type { MaterialItem, Memo, MemoStatus, NewsItem } from '../types/domain'
-import type { AdminBoardInboxItem, AdminPartnerAccount, AdminZebCaseView, AuditLogItem, BoardItemRecord, BoardItemVisibility, EmailOutboxItem, InternalMemoNote, OpportunityRecord, PartnerAccount, PartnerOpportunityBoardSummary, PartnerProfileSummary, PartnerRequestKind, PartnerRequestRecord, PartnerZebResult, ProgressResultStatus, ReviewFile, SupportRequestStatus, SupportRequestType } from '../server/productionWorkflow'
+import type { AdminBoardInboxItem, AdminPartnerAccount, AdminZebCaseView, AuditLogItem, BoardItemRecord, BoardItemVisibility, EmailOutboxItem, InternalMemoNote, OpportunityRecord, PartnerAccount, PartnerOpportunityBoardSummary, PartnerProfileSummary, PartnerRequestKind, PartnerRequestRecord, PartnerZebResult, ProgressResultStatus, ReviewFile, SupportRequestStatus, SupportRequestType } from '../types/productionContracts'
 import type { RuntimeDoctorReport } from '../types/runtimeDoctor'
 
 type Transport = (request: Request) => Promise<Response>

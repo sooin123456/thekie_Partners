@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { EmailOutboxItem } from '../../app/features/partner-hub/src/server/productionWorkflow'
+import type { EmailOutboxItem } from '../../app/features/partner-hub/src/server/productionTypes'
 import { ProviderEmailSender } from './providerEmailSender'
 
 const email: EmailOutboxItem = {

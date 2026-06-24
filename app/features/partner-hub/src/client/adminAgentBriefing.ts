@@ -1,4 +1,4 @@
-import type { AdminBoardInboxItem } from '../server/productionWorkflow'
+import type { AdminBoardInboxItem } from '../types/productionContracts'
 import { buildAdminAgentEscalations } from './adminResponseAgents'
 import type { AdminPartnerPerformanceReport } from './adminPartnerPerformance'
 

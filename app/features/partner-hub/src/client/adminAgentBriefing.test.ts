@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AdminBoardInboxItem } from '../server/productionWorkflow'
+import type { AdminBoardInboxItem } from '../types/productionContracts'
 import type { AdminPartnerPerformanceReport } from './adminPartnerPerformance'
 import { buildAdminAgentDailyBriefing } from './adminAgentBriefing'
 

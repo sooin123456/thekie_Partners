@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { ProductionRuntime } from './productionWorkflow'
 import { createProductionRuntime } from './productionWorkflow'
+import type { ProductionRuntime } from './productionTypes'
 import { handlePersistentApiRequest, type RuntimeStore } from './persistentApi'
 
 function jsonRequest(path: string, body?: unknown, token?: string) {
