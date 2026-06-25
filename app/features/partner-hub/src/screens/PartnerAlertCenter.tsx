@@ -56,7 +56,7 @@ export function AlertCenter({ alerts, openPartner, openOpportunity, markAlertRea
       <section className="summary-only">
         <strong>이메일 발송 기준</strong>
         <p>추가정보 요청, 관리자 댓글, 상태 변경, ZEB 검토 결과 갱신 시 파트너 담당자 이메일로 발송합니다.</p>
-        <button type="button" onClick={() => openPartner('memo')}>공유 메모 확인</button>
+        <button type="button" onClick={() => openPartner('board')}>게시판 확인</button>
       </section>
     </div>
   )

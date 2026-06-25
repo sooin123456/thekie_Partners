@@ -133,7 +133,7 @@ export const news: NewsItem[] = [
     meta: '정책 업데이트',
     category: '정책 트렌드',
     excerpt: 'ZEB 상담 전 BEMS/원격검침 구성과 에너지 사용량 자료 보유 여부를 먼저 확인합니다.',
-    body: '파트너는 고객 상담 단계에서 주소, 용도, 연면적, 층수, 최근 12개월 에너지 사용량, BEMS 또는 원격검침 구성 여부를 메모함에 남겨주세요. THEKIE는 해당 자료를 기준으로 예비 등급과 부족자료를 분리해 안내합니다.',
+    body: '파트너는 고객 상담 단계에서 주소, 용도, 연면적, 층수, 최근 12개월 에너지 사용량, BEMS 또는 원격검침 구성 여부를 게시판에 남겨주세요. THEKIE는 해당 자료를 기준으로 예비 등급과 부족자료를 분리해 안내합니다.',
     pinned: true,
     updatedAt: '오늘 09:20',
     published: true,
@@ -173,7 +173,7 @@ export const materials: MaterialItem[] = [
 ]
 
 export const alerts: AlertItem[] = [
-  { title: '추가정보 요청', body: 'OO공장 건은 월별 전기요금 자료가 필요합니다.', meta: '앱 알림 + 이메일 발송됨', action: { type: 'partnerView', view: 'memo', label: '메모 확인' } },
+  { title: '추가정보 요청', body: 'OO공장 건은 월별 전기요금 자료가 필요합니다.', meta: '앱 알림 + 이메일 발송됨', action: { type: 'partnerView', view: 'board', label: '게시판 확인' } },
   { title: 'ZEB 검토 결과 업데이트', body: '공공건물 건의 검토 신뢰도가 82점으로 갱신되었습니다.', meta: '오늘 13:20', action: { type: 'partnerView', view: 'zeb', label: '검토 보기' } },
   { title: '자료실 업데이트', body: '고객 설명용 ZEB 한 장 요약 자료가 수정되었습니다.', meta: '어제', action: { type: 'partnerView', view: 'materials', label: '자료 보기' } },
 ]

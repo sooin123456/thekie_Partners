@@ -12,13 +12,16 @@ import { loadAdminSessionData, loadPartnerSessionData, toBoardSummaryMap } from 
 import { createAdminLogoutStatePatch, createAdminSessionStatePatch, createInvalidSessionStatePatch, createPartnerLogoutStatePatch, createPartnerSessionStatePatch } from './client/appSessionStateAdapters'
 import { createAdminNavigationDecision, createPartnerNavigationDecision } from './client/appNavigationDecisions'
 import { createStoredSessionRestorePlan } from './client/appStoredSessionPlans'
+import { getPartnerScrollContainerSelector } from './client/appScrollTargets'
 import { MaterialCenter } from './components/PartnerMaterialCenter'
-import { MemoInbox } from './components/PartnerMemoInbox'
+import { BoardInbox } from './components/PartnerMemoInbox'
 import { AdminApp } from './screens/AdminAppScreen'
 import { LoginScreen } from './screens/LoginScreen'
 import { AlertCenter } from './screens/PartnerAlertCenter'
+import { PartnerRequestFlowScreen } from './screens/PartnerRequestFlowScreen'
 import { ZebReview } from './screens/PartnerZebReview'
 import { PartnerHeader, PartnerTabs } from './components/PartnerLayoutParts'
+import { shouldHidePartnerTabs } from './client/partnerNavigationPresentation'
 import { MyPage } from './screens/PartnerMyPage'
 import { OpportunityMemoAction, OpportunityProgressAction, OpportunitySupportAction } from './components/OpportunityActionForms'
 import { PartnerHome, PartnerOpportunityDetail, PartnerOpportunityList } from './components/PartnerOpportunityBoard'
@@ -64,6 +67,11 @@ function App() {
   const selectedMemo = useMemo(() => memoList.find((memo) => memo.id === selectedMemoId) ?? memoList[0], [memoList, selectedMemoId])
   const selectedOpportunity = useMemo(() => partnerOpportunities.find((opportunity) => opportunity.id === selectedOpportunityId) ?? partnerOpportunities[0], [partnerOpportunities, selectedOpportunityId])
   const pendingOpportunityAlertCount = countPendingOpportunityAlerts(alertList)
+
+  const scrollPartnerMainTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    document.querySelector(getPartnerScrollContainerSelector())?.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const addAlert = (alert: AlertItem) => setAlertList((current) => [alert, ...current])
 
@@ -125,7 +133,7 @@ function App() {
     const memo = await runtimeApiClient.createMemo(partnerToken, body)
     setMemoList((current) => [memo, ...current])
     setSelectedMemoId(memo.id)
-    setPartnerView('memo')
+    setPartnerView('board')
   }
 
   const editMemo = async (memo: Memo, body: string) => {
@@ -290,7 +298,7 @@ function App() {
       meta: '영업건 보드에 기록됨',
       action: { type: 'opportunity', opportunityId, label: '영업건 열기' },
     })
-    setPartnerView('opportunityDetail')
+    return item
   }
 
   const createOpportunitySupportAction = async (opportunityId: number, input: { title: string; body: string; requestType: SupportRequestType; requestedDueDate?: string }) => {
@@ -303,7 +311,7 @@ function App() {
       meta: 'THEKIE 확인 대기',
       action: { type: 'opportunity', opportunityId, label: '요청 보기' },
     })
-    setPartnerView('opportunityDetail')
+    return item
   }
 
   const createOpportunityProgressAction = async (opportunityId: number, input: { resultStatus: ProgressResultStatus; amountKrw?: number; expectedCloseDate?: string; winProbability?: number; body: string }) => {
@@ -320,7 +328,7 @@ function App() {
       meta: '영업건 상태 반영',
       action: { type: 'opportunity', opportunityId, label: '영업건 열기' },
     })
-    setPartnerView('opportunityDetail')
+    return item
   }
 
   const acknowledgeAdminResponse = async (opportunityId: number, boardItemId: number) => {
@@ -369,10 +377,9 @@ function App() {
     setMemoList(memos.map(cloneMemo))
     setPartnerRequests((current) => prependUniqueById(current, request))
     setSelectedMemoId(request.sourceMemoId)
-    setPartnerView('memo')
     addAlert({
-      title: '문의 접수',
-      body: `${request.title} 문의가 THEKIE 검토 메모로 공유되었습니다.`,
+      title: '게시글 접수',
+      body: `${request.title} 게시글이 THEKIE 검토 게시판에 공유되었습니다.`,
       meta: '앱 알림 + 관리자 이메일 대기함 등록',
     })
   }
@@ -580,7 +587,7 @@ function App() {
       void refreshPartnerOpportunities()
     }
     if (decision.shouldScrollTop) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      scrollPartnerMainTop()
     }
   }
 
@@ -740,7 +747,7 @@ function App() {
       <LoginScreen
         key="partner-login"
         title="승인 파트너 로그인"
-        description="THEKIE가 승인한 파트너만 메모함, 영업기회 접수, 자료실을 사용할 수 있습니다."
+        description="THEKIE Partners는 승인된 파트너만 영업건, 게시판, 자료실을 사용할 수 있는 협업 플랫폼입니다."
         defaultEmail="partner@greenc.co.kr"
         defaultPassword="thekie-partner"
         helpText="계정 발급, 비밀번호 초기화, 파트너 승인 상태는 THEKIE 관리자에게 문의합니다."
@@ -755,7 +762,7 @@ function App() {
       <LoginScreen
         key="admin-login"
         title="관리자 로그인"
-        description="공유 메모, ZEB 계산 근거, 공사비, 관제점 추천은 관리자 계정으로만 접근합니다."
+        description="파트너 게시글, 영업건, 답변 처리, 파트너 관리는 관리자 계정으로만 접근합니다."
         defaultEmail="admin@thekie.co.kr"
         defaultPassword="thekie-admin"
         helpText="관리자 전체 권한으로 운영하며, 추후 세부 권한을 분리합니다."
@@ -779,13 +786,15 @@ function App() {
           {partnerView === 'memoAction' && selectedOpportunity && <OpportunityMemoAction opportunity={selectedOpportunity} createOpportunityMemoAction={createOpportunityMemoAction} openPartner={openPartner} />}
           {partnerView === 'supportAction' && selectedOpportunity && <OpportunitySupportAction opportunity={selectedOpportunity} createOpportunitySupportAction={createOpportunitySupportAction} openPartner={openPartner} />}
           {partnerView === 'progressAction' && selectedOpportunity && <OpportunityProgressAction opportunity={selectedOpportunity} createOpportunityProgressAction={createOpportunityProgressAction} openPartner={openPartner} />}
-          {partnerView === 'memo' && <MemoInbox memoList={memoList} selectedMemo={selectedMemo} setSelectedMemoId={setSelectedMemoId} openPartner={openPartner} createMemo={createMemo} editMemo={editMemo} shareMemo={shareMemo} addMemoComment={addMemoComment} />}
+          {partnerView === 'customerRegistration' && <PartnerRequestFlowScreen kind="customerRegistration" createPartnerRequest={createPartnerRequest} openPartner={openPartner} />}
+          {partnerView === 'quoteRequest' && <PartnerRequestFlowScreen kind="quoteRequest" createPartnerRequest={createPartnerRequest} openPartner={openPartner} />}
+          {(partnerView === 'board' || partnerView === 'memo') && <BoardInbox memoList={memoList} selectedMemo={selectedMemo} setSelectedMemoId={setSelectedMemoId} openPartner={openPartner} createMemo={createMemo} editMemo={editMemo} shareMemo={shareMemo} addMemoComment={addMemoComment} />}
           {partnerView === 'zeb' && <ZebReview partnerToken={partnerToken} addAlert={addAlert} refreshAdminZebCases={refreshAdminZebCases} openPartner={openPartner} />}
           {partnerView === 'materials' && <MaterialCenter materialList={materialList.filter((item) => item.published)} newsList={newsList.filter((item) => item.published)} />}
           {partnerView === 'alerts' && <AlertCenter alerts={alertList} openPartner={openPartner} openOpportunity={(id) => { void openOpportunity(id) }} markAlertRead={markAlertRead} />}
-          {partnerView === 'my' && <MyPage profile={partnerProfile} refreshProfile={refreshPartnerProfile} createPartnerRequest={createPartnerRequest} openAdmin={openAdmin} logoutPartner={logoutPartner} openPartner={openPartner} />}
+          {partnerView === 'my' && <MyPage profile={partnerProfile} refreshProfile={refreshPartnerProfile} openAdmin={openAdmin} logoutPartner={logoutPartner} openPartner={openPartner} />}
         </main>
-        <PartnerTabs active={partnerView} openPartner={openPartner} />
+        {!shouldHidePartnerTabs(partnerView) && <PartnerTabs active={partnerView} openPartner={openPartner} />}
       </div>
     </div>
   )

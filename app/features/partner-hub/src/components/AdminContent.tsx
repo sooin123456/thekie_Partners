@@ -32,7 +32,7 @@ export function AdminContent({
     meta: '공지',
     category: '공지',
     excerpt: '주소, 용도, 연면적, 층수, 에너지 자료를 먼저 확인합니다.',
-    body: '파트너는 고객 상담 전 기본정보와 도면/고지서 보유 여부를 메모함에 남겨주세요.',
+    body: '파트너는 고객 상담 전 기본정보와 도면/고지서 보유 여부를 게시판에 남겨주세요.',
     pinned: true,
     published: true,
   })
@@ -123,7 +123,7 @@ export function AdminContent({
       meta: '공지',
       category: '공지',
       excerpt: '주소, 용도, 연면적, 층수, 에너지 자료를 먼저 확인합니다.',
-      body: '파트너는 고객 상담 전 기본정보와 도면/고지서 보유 여부를 메모함에 남겨주세요.',
+      body: '파트너는 고객 상담 전 기본정보와 도면/고지서 보유 여부를 게시판에 남겨주세요.',
       pinned: true,
       published: true,
     })

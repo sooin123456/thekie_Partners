@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpenCheck, ChevronRight, ClipboardCheck, FileText, History, MessageSquareText } from 'lucide-react'
+import { BookOpenCheck, ChevronRight, ClipboardCheck, FileText, History, MessageSquareText, UserPlus } from 'lucide-react'
 import { filterPartnerBoardItems, partnerBoardFilters, type PartnerBoardFilter } from '../client/partnerBoardFilters'
 import { findUnacknowledgedAdminResponses } from '../client/partnerBoardTimeline'
 import { filterPartnerOpportunities, partnerOpportunityFilters, type PartnerOpportunityFilter } from '../client/partnerOpportunityFilters'
@@ -44,11 +44,11 @@ export function PartnerHome({
     <div className="home-screen partner-board-home">
       <section className="board-home-hero">
         <div className="hero-line">
-          <span>파트너 영업 보드</span>
+        <span>THEKIE Partners</span>
           <button type="button" onClick={() => openPartnerOpportunities('전체')}>전체 영업건</button>
         </div>
-        <h1>배정 영업건을 한곳에서 관리합니다</h1>
-        <p>진행 메모, THEKIE 지원 요청, 수주/실패 결과를 영업건별 타임라인에 남깁니다.</p>
+        <h1>오늘 처리할 영업건을 확인합니다</h1>
+        <p>게시판에 문의, 지원 요청, 진행 공유를 남기고 THEKIE 답변을 영업건별로 이어갑니다.</p>
       </section>
 
       <section className="board-status-grid" aria-label="영업건 상태 요약">
@@ -59,17 +59,27 @@ export function PartnerHome({
       </section>
 
       <section className="quick-actions">
-        <button type="button" onClick={() => openPartnerOpportunities('전체')}>
+        <button type="button" aria-label="영업건 등록" onClick={() => openPartner('customerRegistration')}>
+          <span><UserPlus size={21} /></span>
+          <div><strong>영업건 등록</strong><small>새 고객/사업 기회를 게시</small></div>
+          <ChevronRight size={18} />
+        </button>
+        <button type="button" aria-label="견적 요청 게시글 작성" onClick={() => openPartner('quoteRequest')}>
+          <span><FileText size={21} /></span>
+          <div><strong>견적 요청</strong><small>필요 내용을 확인 후 게시</small></div>
+          <ChevronRight size={18} />
+        </button>
+        <button type="button" aria-label="영업건 목록 보기" onClick={() => openPartnerOpportunities('전체')}>
           <span><ClipboardCheck size={21} /></span>
-          <div><strong>영업건 보드</strong><small>배정 건과 진행 상태 확인</small></div>
+          <div><strong>영업건</strong><small>배정 건과 진행 상태 확인</small></div>
           <ChevronRight size={18} />
         </button>
-        <button type="button" onClick={() => openPartner('memo')}>
+        <button type="button" aria-label="게시판 보기" onClick={() => openPartner('board')}>
           <span><MessageSquareText size={21} /></span>
-          <div><strong>메모함</strong><small>기존 공유 메모 확인</small></div>
+          <div><strong>게시판</strong><small>문의와 THEKIE 답변 확인</small></div>
           <ChevronRight size={18} />
         </button>
-        <button type="button" onClick={() => openPartner('materials')}>
+        <button type="button" aria-label="자료실 보기" onClick={() => openPartner('materials')}>
           <span><FileText size={21} /></span>
           <div><strong>자료실</strong><small>고객 설명용·파트너 필요용 자료</small></div>
           <ChevronRight size={18} />
@@ -87,12 +97,12 @@ export function PartnerHome({
       </section>
 
       <section className="home-section home-feed">
-        <SectionHead title="최근 메모" action="전체" onAction={() => openPartner('memo')} />
+        <SectionHead title="최근 게시글" action="전체" onAction={() => openPartner('board')} />
         {firstSharedMemo && (
-          <button type="button" className="feed-memo" onClick={() => { setSelectedMemoId(firstSharedMemo.id); openPartner('memo') }}>
+          <button type="button" className="feed-memo" onClick={() => { setSelectedMemoId(firstSharedMemo.id); openPartner('board') }}>
             <div>
               <strong>{firstSharedMemo.title}</strong>
-              <small>{firstSharedMemo.date} · {firstSharedMemo.shared ? 'THEKIE 공유' : '내 메모'}</small>
+              <small>{firstSharedMemo.date} · {firstSharedMemo.shared ? 'THEKIE 공유' : '내 게시글'}</small>
             </div>
             <StatusPill status={firstSharedMemo.status} />
           </button>
@@ -159,7 +169,7 @@ export function PartnerOpportunityDetail({
 }) {
   return (
     <div className="opportunity-detail-screen">
-      <PageTitle title="영업건 상세" desc="현장 정보와 진행 타임라인을 확인한 뒤 필요한 액션만 선택합니다." />
+      <PageTitle title="영업건 상세" desc="현장 정보와 게시판 타임라인을 확인한 뒤 필요한 액션만 선택합니다." />
       <section className="opportunity-detail-layout">
         <article className="opportunity-detail-card">
           <div className="detail-title">
@@ -170,12 +180,12 @@ export function PartnerOpportunityDetail({
           <div className="opportunity-action-stack" aria-label="영업건 액션">
             <button type="button" onClick={() => openPartner('memoAction')}>
               <MessageSquareText size={18} />
-              <div><strong>메모 남기기</strong><small>상담 내용, 담당자 반응, 현장 단서를 기록</small></div>
+              <div><strong>영업 메모 게시</strong><small>상담 내용, 담당자 반응, 현장 단서를 기록</small></div>
               <ChevronRight size={17} />
             </button>
             <button type="button" onClick={() => openPartner('supportAction')}>
               <FileText size={18} />
-              <div><strong>THEKIE에 지원 요청</strong><small>자료, 기술 검토, 동행 미팅 등 요청</small></div>
+              <div><strong>THEKIE 지원 요청</strong><small>자료, 기술 검토, 동행 미팅 등 요청</small></div>
               <ChevronRight size={17} />
             </button>
             <button type="button" onClick={() => openPartner('progressAction')}>
@@ -279,7 +289,7 @@ function BoardTimeline({
 
   return (
     <section className="board-timeline">
-      <SectionHead title="보드 타임라인" />
+      <SectionHead title="게시판 타임라인" />
       {lastAcknowledgedTitle && (
         <div className="board-ack-success">
           <div>
@@ -302,7 +312,7 @@ function BoardTimeline({
           </button>
         ))}
       </div>
-      {boardItems.length === 0 && <p className="empty-text">아직 이 영업건에 기록된 보드 항목이 없습니다.</p>}
+      {boardItems.length === 0 && <p className="empty-text">아직 이 영업건에 등록된 게시글이 없습니다.</p>}
       {boardItems.length > 0 && filteredBoardItems.length === 0 && (
         <div className="board-empty-filter">
           <strong>{activeFilter} 항목이 없습니다</strong>

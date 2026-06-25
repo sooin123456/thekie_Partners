@@ -43,10 +43,10 @@ export function AdminMemoDetail({
 
   return (
     <>
-      <AdminHeader title="공유 메모 상세" desc="관리자는 메모 중심으로 검토하고, 필요하면 ZEB 검토 또는 영업기회로 전환합니다." />
+      <AdminHeader title="게시글 상세" desc="관리자는 게시글을 검토하고, 필요하면 ZEB 검토 또는 영업기회로 전환합니다." />
       <div className="admin-two-col">
         <section className="admin-panel">
-          <PanelHead title="공유 메모 목록" desc="상태별로 빠르게 선택합니다." />
+          <PanelHead title="게시글 목록" desc="상태별로 빠르게 선택합니다." />
           <AdminMemoTable memoList={memoList} onPick={setSelectedMemoId} />
         </section>
         <section className="admin-panel detail-admin">
@@ -66,7 +66,7 @@ export function AdminMemoDetail({
             <p>{selectedMemo.aiSummary || '고객 니즈, 요청 유형, 부족정보, 추천 분류를 정리했습니다. 부족정보가 많으면 신뢰도 낮음으로 표시됩니다.'}</p>
           </div>
           <div className="memo-version-box">
-            <strong>메모 버전 이력</strong>
+            <strong>게시글 버전 이력</strong>
             {selectedMemo.versions.slice().reverse().map((version) => (
               <article key={version.version}>
                 <small>v{version.version} · {version.event} · {version.actor} · {version.at}</small>

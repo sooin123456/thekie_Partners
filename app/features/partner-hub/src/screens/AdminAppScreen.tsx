@@ -122,7 +122,7 @@ export function AdminApp({
   const [dashboardAgentFilter, setDashboardAgentFilter] = useState('전체')
   const nav = [
     { id: 'dashboard' as const, label: '대시보드', icon: LayoutDashboard },
-    { id: 'sharedMemo' as const, label: '공유 메모', icon: MessageSquareText },
+    { id: 'sharedMemo' as const, label: '게시판', icon: MessageSquareText },
     { id: 'adminZeb' as const, label: 'ZEB 검토', icon: Calculator },
     { id: 'opportunity' as const, label: '영업기회', icon: ClipboardCheck },
     { id: 'partners' as const, label: '파트너', icon: ShieldCheck },

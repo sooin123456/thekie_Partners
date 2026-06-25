@@ -1,5 +1,6 @@
 import type { AdminView, AppMode, PartnerView } from '../types/domain'
 import { getAdminViewRefreshTasks, getPartnerViewRefreshTasks, type AdminRefreshTask, type PartnerRefreshTask } from './appViewRefreshPlans'
+import { normalizePartnerView } from './partnerNavigationPresentation'
 
 export type PartnerNavigationDecision = {
   mode: Extract<AppMode, 'login' | 'partner'>
@@ -16,6 +17,7 @@ export type AdminNavigationDecision = {
 }
 
 export function createPartnerNavigationDecision(input: { partnerToken: string; view: PartnerView }): PartnerNavigationDecision {
+  const partnerView = normalizePartnerView(input.view)
   if (!input.partnerToken) {
     return {
       mode: 'login',
@@ -26,8 +28,8 @@ export function createPartnerNavigationDecision(input: { partnerToken: string; v
 
   return {
     mode: 'partner',
-    partnerView: input.view,
-    refreshTasks: getPartnerViewRefreshTasks(input.view),
+    partnerView,
+    refreshTasks: getPartnerViewRefreshTasks(partnerView),
     shouldScrollTop: true,
   }
 }

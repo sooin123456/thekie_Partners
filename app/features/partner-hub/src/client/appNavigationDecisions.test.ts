@@ -20,6 +20,15 @@ describe('app navigation decisions', () => {
     })
   })
 
+  it('normalizes the legacy memo route into the partner board', () => {
+    expect(createPartnerNavigationDecision({ partnerToken: 'partner-token', view: 'memo' })).toEqual({
+      mode: 'partner',
+      partnerView: 'board',
+      refreshTasks: [],
+      shouldScrollTop: true,
+    })
+  })
+
   it('sends admin navigation to admin login while preserving the requested view', () => {
     expect(createAdminNavigationDecision({ adminToken: '', view: 'settings' })).toEqual({
       mode: 'adminLogin',

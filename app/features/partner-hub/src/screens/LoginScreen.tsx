@@ -38,7 +38,7 @@ export function LoginScreen({
   return (
     <div className="login-stage">
       <section className="login-card">
-        <div className="login-brand">THEKIE</div>
+        <div className="login-brand">THEKIE Partners</div>
         <h1>{title}</h1>
         <p>{description}</p>
         <label>이메일<input value={email} onChange={(event) => setEmail(event.target.value)} /></label>

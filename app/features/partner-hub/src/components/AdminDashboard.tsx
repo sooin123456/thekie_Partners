@@ -82,7 +82,7 @@ export function AdminDashboard({
 
   return (
     <>
-      <AdminHeader title="관리자 대시보드" desc="공유 메모, 영업기회, 입찰 일정, 자료/공지 운영을 한 화면에서 관리합니다." />
+      <AdminHeader title="관리자 대시보드" desc="파트너 게시글, 영업건, 요청 답변, 자료/공지 운영을 한 화면에서 관리합니다." />
       <section className="admin-kpis">
         {[
           ['보드 미답변', String(boardCounts.unanswered), dueCounts.overdue ? `회신지연 ${dueCounts.overdue}건` : '처리 대기 없음'],
@@ -231,11 +231,11 @@ export function AdminDashboard({
           </div>
         </div>
         <div className="admin-panel wide">
-          <PanelHead title="공유 메모 검토함" desc="메모를 분류하고 댓글로 파트너와 대화합니다." action="전체 보기" onAction={() => setActive('sharedMemo')} />
+          <PanelHead title="게시판 검토함" desc="게시글을 분류하고 댓글로 파트너와 대화합니다." action="전체 보기" onAction={() => setActive('sharedMemo')} />
           <AdminMemoTable memoList={memoList} compact />
         </div>
         <div className="admin-panel wide">
-          <PanelHead title="파트너 문의 접수함" desc="마이페이지 빠른 문의가 공유 메모로 전환된 항목입니다." action="새로고침" onAction={() => { void refreshPartnerRequests() }} />
+          <PanelHead title="파트너 문의 접수함" desc="파트너가 등록한 빠른 요청이 게시글로 전환된 항목입니다." action="새로고침" onAction={() => { void refreshPartnerRequests() }} />
           <PartnerRequestInbox partnerRequests={partnerRequests} setSelectedMemoId={setSelectedMemoId} setActive={setActive} compact />
         </div>
         <div className="admin-panel">

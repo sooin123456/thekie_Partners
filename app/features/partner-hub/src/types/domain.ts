@@ -1,4 +1,4 @@
-export type PartnerView = 'home' | 'opportunities' | 'opportunityDetail' | 'memoAction' | 'supportAction' | 'progressAction' | 'memo' | 'zeb' | 'materials' | 'alerts' | 'my'
+export type PartnerView = 'home' | 'opportunities' | 'opportunityDetail' | 'memoAction' | 'supportAction' | 'progressAction' | 'customerRegistration' | 'quoteRequest' | 'board' | 'boardWrite' | 'memo' | 'zeb' | 'materials' | 'alerts' | 'my'
 export type AdminView = 'dashboard' | 'sharedMemo' | 'adminZeb' | 'opportunity' | 'partners' | 'content' | 'settings'
 export type AppMode = 'login' | 'partner' | 'adminLogin' | 'admin'
 export type MemoStatus = '내 메모' | '접수됨' | '검토중' | '추가정보 요청' | '제안 준비' | '완료' | '보류'

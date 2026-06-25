@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { Send } from 'lucide-react'
+import { CheckCircle2, Send } from 'lucide-react'
+import { createPartnerActionCompletion, type PartnerActionCompletionKind } from '../client/partnerActionCompletion'
 import {
   buildPartnerProgressResultComposer,
   buildPartnerSalesMemoComposer,
@@ -15,13 +16,13 @@ import {
   supportRequestTemplate,
 } from '../client/partnerActionTemplates'
 import type { PartnerView } from '../types/domain'
-import type { OpportunityRecord, ProgressResultStatus, SupportRequestType } from '../types/productionContracts'
+import type { BoardItemRecord, OpportunityRecord, ProgressResultStatus, SupportRequestType } from '../types/productionContracts'
 import { ProgressComposerCard } from './ProgressComposerCard'
 import { appendLine, parseOptionalNumber } from './partnerActionFormUtils'
 
-export type CreateOpportunityMemoAction = (opportunityId: number, input: { title?: string; body: string; chips: string[] }) => Promise<void>
-export type CreateOpportunitySupportAction = (opportunityId: number, input: { title: string; body: string; requestType: SupportRequestType; requestedDueDate?: string }) => Promise<void>
-export type CreateOpportunityProgressAction = (opportunityId: number, input: { resultStatus: ProgressResultStatus; amountKrw?: number; expectedCloseDate?: string; winProbability?: number; body: string }) => Promise<void>
+export type CreateOpportunityMemoAction = (opportunityId: number, input: { title?: string; body: string; chips: string[] }) => Promise<BoardItemRecord>
+export type CreateOpportunitySupportAction = (opportunityId: number, input: { title: string; body: string; requestType: SupportRequestType; requestedDueDate?: string }) => Promise<BoardItemRecord>
+export type CreateOpportunityProgressAction = (opportunityId: number, input: { resultStatus: ProgressResultStatus; amountKrw?: number; expectedCloseDate?: string; winProbability?: number; body: string }) => Promise<BoardItemRecord>
 
 type OpportunityActionFormProps = {
   opportunity: OpportunityRecord
@@ -40,6 +41,7 @@ export function OpportunityMemoAction({
   const [body, setBody] = useState('')
   const [chips, setChips] = useState<string[]>([])
   const [submitting, setSubmitting] = useState(false)
+  const [completedItem, setCompletedItem] = useState<BoardItemRecord | null>(null)
   const memoCheck = buildSalesMemoAgentCheck(body, chips)
   const memoComposer = buildPartnerSalesMemoComposer(body, chips)
 
@@ -47,10 +49,20 @@ export function OpportunityMemoAction({
     if (!body.trim()) return
     setSubmitting(true)
     try {
-      await createOpportunityMemoAction(opportunity.id, { title: title.trim() || undefined, body: body.trim(), chips })
+      const item = await createOpportunityMemoAction(opportunity.id, { title: title.trim() || undefined, body: body.trim(), chips })
+      setCompletedItem(item)
     } finally {
       setSubmitting(false)
     }
+  }
+
+  if (completedItem) {
+    return <ActionCompleteScreen kind="salesMemo" opportunity={opportunity} openPartner={openPartner} onWriteAnother={() => {
+      setCompletedItem(null)
+      setTitle('')
+      setBody('')
+      setChips([])
+    }} />
   }
 
   const applyMemoComposer = () => {
@@ -119,6 +131,7 @@ export function OpportunitySupportAction({
   const [requestedDueDate, setRequestedDueDate] = useState('')
   const [body, setBody] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [completedItem, setCompletedItem] = useState<BoardItemRecord | null>(null)
   const agentGuide = buildSupportRequestAgentGuide(requestType)
   const classification = buildSupportRequestClassification(body, requestType)
   const completenessCheck = buildSupportRequestCompletenessCheck(requestType, body)
@@ -129,15 +142,25 @@ export function OpportunitySupportAction({
     if (!body.trim()) return
     setSubmitting(true)
     try {
-      await createOpportunitySupportAction(opportunity.id, {
+      const item = await createOpportunitySupportAction(opportunity.id, {
         title: title.trim() || `${requestType} 지원 요청`,
         body: body.trim(),
         requestType,
         requestedDueDate: requestedDueDate || undefined,
       })
+      setCompletedItem(item)
     } finally {
       setSubmitting(false)
     }
+  }
+
+  if (completedItem) {
+    return <ActionCompleteScreen kind="supportRequest" opportunity={opportunity} openPartner={openPartner} onWriteAnother={() => {
+      setCompletedItem(null)
+      setTitle('')
+      setRequestedDueDate('')
+      setBody('')
+    }} />
   }
 
   const applyComposer = () => {
@@ -241,6 +264,7 @@ export function OpportunityProgressAction({
   const [winProbability, setWinProbability] = useState(String(opportunity.winProbability))
   const [body, setBody] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [completedItem, setCompletedItem] = useState<BoardItemRecord | null>(null)
   const progressCheck = buildProgressResultAgentCheck({
     resultStatus,
     amountKrw: parseOptionalNumber(amountKrw),
@@ -260,16 +284,24 @@ export function OpportunityProgressAction({
     if (!body.trim()) return
     setSubmitting(true)
     try {
-      await createOpportunityProgressAction(opportunity.id, {
+      const item = await createOpportunityProgressAction(opportunity.id, {
         resultStatus,
         amountKrw: parseOptionalNumber(amountKrw),
         expectedCloseDate: expectedCloseDate || undefined,
         winProbability: parseOptionalNumber(winProbability),
         body: body.trim(),
       })
+      setCompletedItem(item)
     } finally {
       setSubmitting(false)
     }
+  }
+
+  if (completedItem) {
+    return <ActionCompleteScreen kind="progressResult" opportunity={opportunity} openPartner={openPartner} onWriteAnother={() => {
+      setCompletedItem(null)
+      setBody('')
+    }} />
   }
 
   const applyProgressComposer = () => {
@@ -352,6 +384,39 @@ function ActionFormScreen({
         <strong>{opportunity.localGovernment} · {opportunity.contactPerson}</strong>
       </section>
       <div className="action-form-fields">{children}</div>
+    </div>
+  )
+}
+
+function ActionCompleteScreen({
+  kind,
+  opportunity,
+  openPartner,
+  onWriteAnother,
+}: {
+  kind: PartnerActionCompletionKind
+  opportunity: OpportunityRecord
+  openPartner: (view: PartnerView) => void
+  onWriteAnother: () => void
+}) {
+  const completion = createPartnerActionCompletion(kind, opportunity.title)
+  return (
+    <div className="action-form-screen action-complete-screen">
+      <section className="flow-complete-panel">
+        <span><CheckCircle2 size={24} /></span>
+        <strong>{completion.title}</strong>
+        <p>{completion.description}</p>
+        <div className="complete-status-card">
+          <small>등록 위치</small>
+          <b>{opportunity.title}</b>
+          <em>게시판 타임라인에서 THEKIE 답변과 후속 기록을 이어갑니다.</em>
+        </div>
+        <div className="flow-footer-actions complete-actions">
+          <button type="button" onClick={() => openPartner('opportunityDetail')}>{completion.primaryActionLabel}</button>
+          <button type="button" className="secondary" onClick={onWriteAnother}>{completion.secondaryActionLabel}</button>
+          <button type="button" className="secondary wide" onClick={() => openPartner('home')}>{completion.homeActionLabel}</button>
+        </div>
+      </section>
     </div>
   )
 }
